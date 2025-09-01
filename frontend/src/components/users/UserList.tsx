@@ -10,7 +10,7 @@ interface Staff {
   role: string;
   email?: string;
   phone?: string;
-  isActive?: boolean;
+  is_active?: number | boolean;
 }
 
 interface User {
@@ -42,9 +42,11 @@ const UserListContent: React.FC = () => {
     const fetchStaffs = async () => {
       try {
         const response = await axios.get(STAFF_URL);
-        const allStaffs: Staff[] = Array.isArray(response.data.staff) ? response.data.staff : [];
+        const allStaffs: Staff[] = Array.isArray(response.data) ? response.data : [];
+
+        //const allStaffs: Staff[] = Array.isArray(response.data.staff) ? response.data.staff : [];
         const activeStaffs = allStaffs
-          .filter(s => s.isActive)
+          .filter(s => s.is_active===1 || s.is_active===true) // Filtrer les staffs actifs
           .sort((a, b) => a.name.localeCompare(b.name));
         setStaffs(activeStaffs);
       } catch (error) {
